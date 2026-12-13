@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II: Conjecture 434d"
+  description: >-
+    A standalone Lean 4 and Mathlib v4.36.0 proof of Conjecture 434d from
+    E. DeLaViña's Written on the Wall II (Conjectures of Graffiti.pc). For every
+    finite simple connected graph G on more than three vertices, the theorem
+    proves i(G) <= SW(G^c) - c(G[N[B]]) + 2, where i(G) is the independent
+    domination number, SW(G^c) is the Szekeres-Wilf number of the complement, B
+    is the set of vertices of maximum eccentricity, N[B] is the closed
+    neighborhood of B, and c(G[N[B]]) is the number of connected components of
+    the induced subgraph on N[B]. The statement and graph definitions are copied
+    verbatim from google-deepmind/formal-conjectures. The proof chooses one
+    periphery vertex b_r and one neighbor a_r inside each component of G[N[B]],
+    yielding pairwise disjoint and non-adjacent closed neighborhoods N_G[b_r],
+    and constructs an independent dominating set of size at most
+    SW(G^c) - c(G[N[B]]) + 2 by strong induction on vertex subsets.
+  authors:
+    - name: "Yahya Baher Al-Askary"
+      github: "YahyaBJ"
+      orcid: "0009-0002-6783-9102"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yahya Baher Al-Askary"
+      github: "YahyaBJ"
+      orcid: "0009-0002-6783-9102"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C12"]
+
+sources:
+  - title: "Proof of Written on the Wall II Conjecture 434d via a 3-packing induction"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original proof developed for this formalization. A literature search on
+      2026-12-13 across Google Scholar, arXiv, google-deepmind/formal-conjectures,
+      and the Palomar Registry found no prior published proof or open pull request
+      settling Conjecture 434d; novelty outside those sources cannot be established
+      with certainty.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web discussion"
+    location: "Conjecture 434d"
+    relationship: "background"
+    note: "Source of the open conjecture statement."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f35ed296fa0afc69dbb1706cc6f8f0120698d24e/FormalConjectures/WrittenOnTheWallII/GraphConjecture434d.lean"
+    relationship: "adapts"
+    note: >-
+      Source of the Lean statement. The theorem conjecture434d and the supporting
+      definitions IsDominating, IsNIndepDominatingSet, indepDominationNumber,
+      szekeresWilfNumber, and maxEccentricityVertices are copied verbatim from
+      FormalConjectures/WrittenOnTheWallII/GraphConjecture434d.lean and
+      FormalConjecturesForMathlib at commit f35ed296fa0afc69dbb1706cc6f8f0120698d24e,
+      where conjecture434d is tagged research open. Changes: import Mathlib
+      directly instead of FormalConjecturesUtil, drop the @[category] and @[AMS]
+      attributes, and supply the proof in Solution.lean.
+
+status:
+  scope: >-
+    Proves WrittenOnTheWallII.GraphConjecture434d.conjecture434d in full
+    generality for every finite simple connected graph on more than three
+    vertices. The same induction yields i(G) + rho_3(G) <= SW(G^c) + 2 for
+    every finite graph with minimum degree at least 1, though only
+    conjecture434d is exposed as the compared theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google Antigravity)"]
+      framework: "Google Antigravity with prover-swarm verification"
+      tool_setup: >-
+        Developed under the direction of Yahya Baher Al-Askary using Google
+        Antigravity (Gemini) for computational testing of conjectures, discovery
+        of the 3-packing induction, and writing and debugging the Lean 4.36.0
+        proof against Mathlib v4.36.0. Locally checked with strict
+        -DwarningAsError=true compilation, #print axioms, lean4checker, and
+        Comparator in paranoid mode across six checkers (Lean default, Lean
+        paranoid, lean4lean, NanoDa, con-leche, con-ron).
+      cost:
+        wall_time: "one working session on 2026-12-13"
+        spend_usd: "not tracked"
+        hardware: "local Windows 11 + WSL2 machine for Lean 4.36.0 builds and kernel checks"
+      prompting_notes: >-
+        The maintainer selected the target from open Written on the Wall II
+        conjectures in google-deepmind/formal-conjectures, directed the
+        investigation and verification workflow, and reviewed the resulting
+        submission metadata. The AI agent proposed the proof strategy and wrote
+        the Lean proof code.
+  spend_usd: "not tracked"
+  notes: >-
+    Yahya Baher Al-Askary directed the problem selection, workflow, and
+    submission; Google Antigravity (Gemini) performed proof search and Lean 4
+    formalization. The theorem statement and definitions were never modified.
+    Correctness rests on the Lean 4.36.0 kernel and the independent checkers.
+
+fidelity:
+  divergences: >-
+    None relative to google-deepmind/formal-conjectures commit
+    f35ed296fa0afc69dbb1706cc6f8f0120698d24e. The statement and all five
+    supporting SimpleGraph definitions match upstream verbatim. Note that in
+    Mathlib, Nat.card of a finite type agrees with Fintype.card, and
+    SimpleGraph.ediam / eccent agree with standard graph eccentricity and
+    diameter on finite connected graphs.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Statement checked verbatim against google-deepmind/formal-conjectures main
+    (commit f35ed296fa0afc69dbb1706cc6f8f0120698d24e). Proof compiles cleanly
+    under Lean 4.36.0 with -DwarningAsError=true, depends only on propext,
+    Classical.choice, and Quot.sound, and passes Comparator with six independent
+    kernels (including con-leche and con-ron). No external human mathematical
+    refereeing has taken place yet.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture434d"
+  statements:
+    - source: "Written on the Wall II Conjecture 434d: i(G) <= SW(G^c) - c(G[N[B]]) + 2 for connected graphs of order n > 3"
+      lean: "WrittenOnTheWallII.GraphConjecture434d.conjecture434d"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved as stated over Z using Nat.card (G.induce NB).ConnectedComponent
+        for c(G[N[B]]) and Gᶜ.szekeresWilfNumber for SW(G^c).
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0); google-deepmind/formal-conjectures for the formal
+  statement and graph definitions; Ermelinda DeLaViña for Written on the Wall II;
+  the Lean FRO Comparator tool and the lean4lean, NanoDa, con-leche, and con-ron
+  checkers.
