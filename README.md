@@ -38,11 +38,12 @@ Applying `hind` to $U = V(G)$ completes the proof.
 - Toolchain: `leanprover/lean4:v4.36.0` with `mathlib4` pinned to `v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
 - Both `Challenge.lean` and `Solution.lean` use Lean's `module` system and compile with zero warnings under `-DwarningAsError=true`.
 - `#print axioms WrittenOnTheWallII.GraphConjecture434d.conjecture434d` reports only `[propext, Classical.choice, Quot.sound]`.
-- Verified locally with Comparator across six checkers (Lean default, Lean paranoid, `lean4lean`, `NanoDa`, `con-leche`, `con-ron`).
+- Local Comparator checks ran Lean 4.36.0's kernel in two modes of the same implementation (default and paranoid) alongside four independent external checkers (`lean4lean`, `NanoDa`, `con-leche`, and `con-ron`).
+- Separately, Palomar's mechanical verification workflow checks the submission using Lean's default kernel, `con-ron`, and `NanoDa` (passing on these identical Lean sources at commit `dbfddd2b1255159e7b4598b76e383450f2ebfa31` and triggered on each push via `.github/workflows/palomar-preflight.yml`).
 
 ## Authorship and AI disclosure
 
-Yahya Baher Al-Askary (`YahyaBJ`, ORCID `0009-0002-6783-9102`) directed the problem selection, mathematical workflow, verification pipeline, and submission. Google Antigravity (Gemini) was used for computational testing, proof discovery, and writing the Lean 4 formalization. The proof was checked mechanically by the Lean 4.36.0 kernel and independent checkers; no external human mathematical review has been carried out yet.
+Yahya Baher Al-Askary (`YahyaBJ`, ORCID `0009-0002-6783-9102`) directed the problem selection, mathematical workflow, verification pipeline, and submission. Google Antigravity (Gemini) was used for computational testing, proof discovery, and writing the Lean 4 formalization. The proof was checked mechanically by the Lean 4.36.0 kernel (in default and paranoid modes) and the external checkers listed above; no external human mathematical review has been carried out yet.
 
 ## License
 

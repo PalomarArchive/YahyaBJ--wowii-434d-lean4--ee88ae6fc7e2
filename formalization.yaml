@@ -87,10 +87,14 @@ automation:
         Developed under the direction of Yahya Baher Al-Askary using Google
         Antigravity (Gemini) for computational testing of conjectures, discovery
         of the 3-packing induction, and writing and debugging the Lean 4.36.0
-        proof against Mathlib v4.36.0. Locally checked with strict
-        -DwarningAsError=true compilation, #print axioms, lean4checker, and
-        Comparator in paranoid mode across six checkers (Lean default, Lean
-        paranoid, lean4lean, NanoDa, con-leche, con-ron).
+        proof against Mathlib v4.36.0. Local verification ran strict
+        -DwarningAsError=true compilation, #print axioms, lean4checker, and a
+        local Comparator harness invoking Lean 4.36.0 in two modes of the same
+        kernel (default and paranoid) alongside four independent external
+        checkers (lean4lean, NanoDa, con-leche, and con-ron). Separately,
+        Palomar's mechanical verification workflow accepted these identical
+        Lean sources (at commit dbfddd2b1255159e7b4598b76e383450f2ebfa31) using
+        Lean's default kernel, con-ron, and NanoDa.
       cost:
         wall_time: "one working session on 2026-12-13"
         spend_usd: "not tracked"
@@ -106,7 +110,8 @@ automation:
     Yahya Baher Al-Askary directed the problem selection, workflow, and
     submission; Google Antigravity (Gemini) performed proof search and Lean 4
     formalization. The theorem statement and definitions were never modified.
-    Correctness rests on the Lean 4.36.0 kernel and the independent checkers.
+    Correctness rests on the Lean 4.36.0 kernel and the external checkers
+    listed above.
 
 fidelity:
   divergences: >-
@@ -123,10 +128,15 @@ review:
   notes: >-
     Statement checked verbatim against google-deepmind/formal-conjectures main
     (commit f35ed296fa0afc69dbb1706cc6f8f0120698d24e). Proof compiles cleanly
-    under Lean 4.36.0 with -DwarningAsError=true, depends only on propext,
-    Classical.choice, and Quot.sound, and passes Comparator with six independent
-    kernels (including con-leche and con-ron). No external human mathematical
-    refereeing has taken place yet.
+    under Lean 4.36.0 with -DwarningAsError=true and depends only on propext,
+    Classical.choice, and Quot.sound. Local Comparator checks passed under two
+    modes of the Lean 4.36.0 kernel (default and paranoid, both the same kernel
+    implementation) together with four independent external checkers
+    (lean4lean, NanoDa, con-leche, and con-ron). Separately, Palomar's
+    mechanical verification workflow accepted these identical Lean sources (at
+    commit dbfddd2b1255159e7b4598b76e383450f2ebfa31) using Lean's default
+    kernel, con-ron, and NanoDa. No external human mathematical refereeing has
+    taken place yet.
 
 alignment:
   namespace: "WrittenOnTheWallII.GraphConjecture434d"
